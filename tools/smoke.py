@@ -1,0 +1,107 @@
+"""离线浏览器回归：需 Playwright 和 Chromium。仅在隔离的浏览器实例中写入练习记录。"""
+import argparse
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = (ROOT / "index.html").as_uri()
+
+
+def check(page):
+    page.set_default_timeout(5000)
+    page.goto(URL)
+    page.locator(".studyHero .primary").click()
+    page.locator(".draft").fill("先试写，再核对")
+    assert not page.locator(".studyAnswer .checkText").count()
+    page.get_by_text("核对答案", exact=True).click()
+    page.get_by_text("还需再练", exact=True).click()
+    page.reload()
+    page.locator(".studyActions button", has_text="还需再练").click()
+    page.get_by_text("核对答案", exact=True).click()
+    page.get_by_text("能独立做", exact=True).click()
+    assert page.evaluate("drillNo.size === 0 && drillOK.size === 1")
+
+    page.goto(URL + "#/guess")
+    page.locator(".guesspg .solid").click()
+    for _ in range(20):
+        assert not page.locator(".guess-src").is_visible()
+        options = page.locator(".gopt").all_text_contents()
+        page.locator(".gopt").first.click()
+        assert page.locator(".guess-src").is_visible()
+        assert options == page.locator(".gopt").all_text_contents()
+        page.locator(".guesspg .solid").click()
+    assert "5 / 20" in page.inner_text(".guesspg .big")
+    page.reload()
+    page.locator(".guesspg button", has_text="复练").click()
+    assert page.evaluate("GG.order.length === 15")
+
+    page.goto(URL + "#/cards")
+    page.locator(".cardstats").wait_for()
+    for width in [320, 390, 768, 1280]:
+        page.set_viewport_size(dict(width=width, height=844))
+        bad = page.evaluate("""() => {
+          const ids = cardIds();
+          openDeck(ids,"检查");
+          return ids.filter((id, i) => {
+            FC.pos=i; FC.flipped=true; renderCards();
+            const d=document.querySelector(".fc-backdef");
+            const src=d.querySelectorAll(".sourceNote");
+            const defs=d.querySelectorAll(".sdef");
+            const card=SLIM[id];
+            return !d.clientHeight || d.scrollHeight>d.clientHeight+1 ||
+              document.documentElement.scrollWidth>innerWidth ||
+              card.d.some((s,j)=>defs[j]?.innerText!==s || src[j]?.innerText!==card.src[j]);
+          });
+        }""")
+        assert not bad, (width, bad)
+
+    page.goto(URL + "#/outline")
+    assert page.locator(".guideItem").count() == 46
+    page.locator('[href="#/quiz/think"]').click()
+    page.locator(".qz-card").wait_for()
+    page.keyboard.press("Space")
+    page.keyboard.press("2")
+    page.goto(URL + "#/quiz/wrong")
+    assert page.locator(".wrong-item").count() == 1
+    page.locator(".quizpg .solid").click()
+    page.keyboard.press("Space")
+    page.keyboard.press("1")
+    assert page.evaluate("wrong.size === 0")
+
+    page.goto(URL + "#/m8/s1/m8-02")
+    page.locator("#slimbtn").click()
+    page.locator(".recite-btn").click()
+    page.locator(".slimcard .skey").click()
+    page.locator(".slimcard .skey.revealed").wait_for()
+    page.evaluate("""() => {
+      localStorage.setItem("hx_wrong_v1", "{");
+      localStorage.setItem("hx_hl_v2", '{"m8-02":[null]}');
+      localStorage.setItem("hx_cards_ok_v1", "{}");
+    }""")
+    page.reload()
+    page.locator("#studyNotice").wait_for()
+    assert "负偏离" in page.inner_text(".slimcard")
+    assert page.evaluate("drillOK.size === 1")
+    page.goto((ROOT / "continuous.html").as_uri())
+    page.locator(".hero .primary").click()
+    assert page.locator("#workbook .studyGroup").count() == 6
+    page.fill("#q", "情境义")
+    page.keyboard.press("Enter")
+    page.wait_for_function("Math.abs(document.getElementById('m2-07').getBoundingClientRect().top)<180")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--browser", help="可选 Chromium 可执行文件路径")
+    args = parser.parse_args()
+    with sync_playwright() as p:
+        browser = p.chromium.launch(executable_path=args.browser)
+        tab = browser.new_page(viewport=dict(width=390, height=844), offline=True)
+        errors = []
+        tab.on("pageerror", lambda exc: errors.append(str(exc)))
+        tab.on("request", lambda req: errors.append(req.url) if req.url.startswith("http") else None)
+        check(tab)
+        assert not errors, errors
+        print(f"Chromium {browser.version}：离线练习、错题、猜辞格、闪卡、精简背诵、存储容错、连续版检索通过。")
+        browser.close()

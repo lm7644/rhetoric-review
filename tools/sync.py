@@ -1,0 +1,128 @@
+"""用主站的数据和共享组件同步连续版：python3 tools/sync.py [--check]。"""
+from pathlib import Path
+from html import escape as e
+import argparse
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def compact(data):
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</script", "<\\/script")
+
+
+def constant(source, name):
+    return json.JSONDecoder().raw_decode(source.split("const " + name + " = ", 1)[1])[0]
+
+
+def section(text, start, end, value):
+    a = text.index(start) + len(start)
+    b = text.index(end, a)
+    return text[:a] + "\n" + value.strip() + "\n" + text[b:]
+
+
+def module(m, data):
+    mid, title = m["id"], e(m["title"])
+    parts = [f'<section class="mod" id="{mid}"><header class="mod-h">',
+             f'<div class="mod-no">{title}</div><h2>{e(m["sub"])}</h2>',
+             f'<p class="basis">{e(m["basis"])}</p><p class="intro">{e(m["intro"])}</p></header>']
+    nav, tests = [], []
+    for sec in m["sections"]:
+        parts.append(f'<h2 class="sectionName">{e(sec["title"])}</h2>')
+        for kid in sec["kps"]:
+            k = data["kps"][kid]
+            nav.append(f'<li><a href="#{kid}" data-nav="{kid}">{e(k["title"])}<span class="nav-star" data-ns="{kid}"></span></a></li>')
+            parts.extend([
+                f'<article class="kp" id="{kid}" data-kp="{kid}">',
+                f'<div class="kp-h"><h3>{e(k["title"])}</h3><div class="kp-meta">',
+                f'<span class="loc">{e(k["loc"])}</span>',
+                f'<button class="star" data-star="{kid}" title="标为我的重点" aria-label="标为我的重点">☆</button></div></div>',
+                f'<div class="kp-body" data-kpbody="{kid}">{k["html"]}</div></article>'
+            ])
+        items = [f'<li class="ex-item"><p class="ex-q">{e(t["q"])}</p>'
+                 f'<details><summary>参考答案要点</summary><div class="ex-a">{e(t["a"])}</div>'
+                 f'<p class="ex-src">{e(t["src"])}</p></details></li>'
+                 for t in data["tests"][mid + "/" + sec["id"]]]
+        tests.append(f'<h4>{e(sec["title"])}</h4><ol class="ex-list">' + "\n".join(items) + '</ol>')
+    side = (f'<div class="smod" data-smod="{mid}"><div class="smod-h" data-toggle="{mid}">'
+            f'<span class="smod-t">{title}</span><span class="smod-c">{len(nav)}</span></div>'
+            '<ul class="smod-l">' + "\n".join(nav) + '</ul></div>')
+    parts.extend([f'<div class="testbox" id="test-{mid}"><h3 class="test-h">自测题 · {title}</h3>',
+                  f'<p class="test-tip">先尝试作答，再核对教材、课件或自编应用题的参考要点。 <a class="test-back" href="#{mid}">↑ 回到本模块</a></p>',
+                  *tests, '</div></section>'])
+    return side, "\n".join(parts)
+
+
+def check_data(data, source):
+    all_ids = set(data["kps"])
+    seq, sections = [], []
+    for m in data["modules"]:
+        for sec in m["sections"]:
+            key = m["id"] + "/" + sec["id"]
+            sections.append(key)
+            for kid in sec["kps"]:
+                seq.append(dict(t="kp", id=kid))
+                k, sl = data["kps"][kid], data["slim"][kid]
+                assert k["id"] == kid and k["sec"] == key
+                assert k["loc"] and k["title"] and sl["k"] and sl["easy"]
+                assert 'class="plain"' in k["html"] and k["html"].count('class="q q-ex"') >= 2
+                assert len(sl["d"]) == len(sl["src"]) == k["html"].count('class="q q-def"') > 0
+                assert all(sl["d"]) and all(sl["src"])
+            seq.append(dict(t="test", id=key))
+            tests = data["tests"][key]
+            assert tests and all(t["q"] and t["a"] and t["src"] for t in tests)
+            assert len({re.sub(r"^\(\d+\)\s*", "", t["q"]) for t in tests}) == len(tests)
+    assert seq == data["seq"] and set(sections) == set(data["tests"])
+    assert {it["id"] for it in seq if it["t"] == "kp"} == set(data["slim"]) == all_ids
+    assert len(seq) == len(all_ids) + len(sections)
+    assert set(data["pairs"]) <= all_ids and set(data["rel"]) <= all_ids
+    assert all(set(val) <= all_ids for val in data["rel"].values())
+    assert len(data["outline"]) == 46 and len(data["weeks"]) == 16
+    assert len(data["unitTest"]) == 38 and len(data["thinking"]) == 4
+    for sec, question in data["unitTest"] + data["thinking"]:
+        assert any(row["q"] == question for row in data["tests"][sec])
+    for key in ("outline", "weeks", "edition", "practice"):
+        assert all(all(row) and set(row[-1]) <= all_ids for row in data[key])
+    assert len(data["practice"]) == 40
+    for q in constant(source, "GUESS"):
+        assert len(set(q["o"])) == 4 and q["a"] in q["o"] and q["ref"] in all_ids
+    for q in constant(source, "FIX_POOL"):
+        assert q["a"] in ("b", "n", "g") and q["ref"] in all_ids
+
+
+def build(source, template):
+    data = constant(source, "DATA")
+    check_data(data, source)
+    nav, parts = zip(*(module(m, data) for m in data["modules"]))
+    search = []
+    for item in data["seq"]:
+        if item["t"] == "kp":
+            k = data["kps"][item["id"]]
+            search.append(dict(i=k["id"], t=k["title"], l=k["loc"], aliases=k["aliases"],
+                               x=" ".join(k[a] for a in ("title", "loc", "plain", "id"))))
+    summary = (f'<p><b>考核：</b>笔试闭卷，期末占总评 60%。'
+               f'{len(data["modules"])} 个模块 · {len(search)} 个知识点 · '
+               f'{sum(map(len,data["tests"].values()))} 道自测 · {len(data["practice"])} 道闭卷练习。</p>')
+    for label, value in [("summary",summary), ("nav","\n".join(nav)), ("modules","\n".join(parts))]:
+        template = section(template, f"<!-- {label} -->", f"<!-- /{label} -->", value)
+    for name in ["storage","workbook","learning-style"]:
+        start, end = f"/* BEGIN {name} */", f"/* END {name} */"
+        template = section(template, start, end, source.split(start,1)[1].split(end,1)[0])
+    payload = (f'const SEARCH = {compact(search)};\nconst LEGACY = {compact(data["legacyRanges"])};\n'
+               f'const TASKS = {compact(data["practice"])};')
+    return section(template, "/* BEGIN payload */", "/* END payload */", payload)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="只检查结构和两版是否同步")
+    args = parser.parse_args()
+    target = ROOT / "continuous.html"
+    old = target.read_text(encoding="utf-8")
+    result = build((ROOT / "index.html").read_text(encoding="utf-8"), old)
+    if args.check and old != result:
+        raise SystemExit("两版不一致。请运行 python3 tools/sync.py 后复核。")
+    if old != result:
+        target.write_text(result, encoding="utf-8")
+    print("结构检查通过，连续版已同步。")
