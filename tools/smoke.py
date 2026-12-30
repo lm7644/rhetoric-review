@@ -8,9 +8,38 @@ ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT / "index.html").as_uri()
 
 
+def check_exam(page):
+    page.locator("a.examHome").click()
+    page.locator(".quickTopics a", has_text="选择题").click()
+    options = page.locator(".examChoices button")
+    options.filter(has_text="风筝").click()
+    page.goto(URL + "#/review")
+    page.reload()
+    page.locator(".studyPlan button", has_text="题型练习").click()
+    options.filter(has_text="门外好像").click()
+    assert page.evaluate("examAgain.size === 0")
+
+    page.fill("#q", "诗歌赏析")
+    page.keyboard.press("Enter")
+    draft = page.locator(".examLab textarea")
+    draft.fill("‘知’把春雨当作人来写。")
+    page.reload()
+    assert "春雨" in draft.input_value() and not page.locator(".modelAnswer").count()
+    page.locator(".examAttempt button").click()
+    done = page.locator(".examResult button.primary")
+    assert done.is_disabled()
+    for check in page.locator(".examChecks input").all():
+        check.check()
+    done.click()
+    page.locator(".examNav a", has_text="总览").click()
+    assert "已掌握 1 / 4" in page.locator(".examGroup", has_text="诗词鉴赏").inner_text()
+
+
 def check(page):
     page.set_default_timeout(5000)
     page.goto(URL)
+    check_exam(page)
+    page.goto(URL + "#/home")
     page.locator(".studyHero .primary").click()
     page.locator(".draft").fill("先试写，再核对")
     assert not page.locator(".studyAnswer .checkText").count()
@@ -84,7 +113,12 @@ def check(page):
     assert "负偏离" in page.inner_text(".slimcard")
     assert page.evaluate("drillOK.size === 1")
     page.goto((ROOT / "continuous.html").as_uri())
+    page.locator('.hero a[href="#exam"]').click()
+    page.locator(".quickTopics a", has_text="改写题").click()
+    page.locator(".examAttempt button").click()
+    assert "比喻、拟人" in page.locator(".modelAnswer").inner_text()
     page.locator(".hero .primary").click()
+    assert not page.locator("#exam").is_visible()
     assert page.locator("#workbook .studyGroup").count() == 6
     page.fill("#q", "情境义")
     page.keyboard.press("Enter")
@@ -103,5 +137,5 @@ if __name__ == "__main__":
         tab.on("request", lambda req: errors.append(req.url) if req.url.startswith("http") else None)
         check(tab)
         assert not errors, errors
-        print(f"Chromium {browser.version}：离线练习、错题、猜辞格、闪卡、精简背诵、存储容错、连续版检索通过。")
+        print(f"Chromium {browser.version}：题型指南、离线练习、错题、猜辞格、闪卡、精简背诵、存储容错、连续版检索通过。")
         browser.close()

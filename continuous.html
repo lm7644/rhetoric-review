@@ -260,7 +260,77 @@ details:not([open]) .ex-a{display:block}
   .kp-body cite,.kp-body .q-tag,.kp-body .n-tag,.kp-body .p-tag,.ex-src{font-size:9pt;line-height:1.35}
   .paperTask .sourceNote{margin-bottom:2px}
 }
+
+.examHome{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 0;padding:14px 18px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:4px 10px 10px 4px;color:var(--ink)}
+.examHome small{display:block;color:#654936;font:14px/1.6 var(--sans)}
+.examHome b{color:var(--accent);flex:none}
+.examTop{margin:0 0 6px}
+.examGroup{padding:15px 2px;border-bottom:1px solid var(--line);font:16px/1.75 var(--sans)}
+.examGroup h2{margin:0 0 4px}
+.examSteps{display:block;font:650 16px/1.7 var(--sans);color:var(--green);margin:4px 0}
+.examMeta,.examNumbers,.examNav,.examChoices{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.examMeta{justify-content:space-between;margin-bottom:0}
+.examNav{gap:1px 4px;border-block:1px solid var(--line);padding:5px 0}
+.examNav a{display:inline-flex;align-items:center;font-size:14px;min-height:42px;padding:6px 9px;border-radius:7px}
+.examNav a[aria-current]{background:var(--green-soft);color:#265437;font-weight:650}
+.examFrame,.examText,.examReason,.examTip{font:16px/1.85 var(--sans);white-space:pre-line}
+.examFrame{margin:8px 0;padding:10px 14px;background:var(--green-soft);border-left:3px solid var(--green)}
+.examTip summary{cursor:pointer;color:var(--accent);font-size:15px;padding:8px 0;display:list-item}
+.examTip p{margin:0 0 8px}.examTip p:last-child{color:var(--green)}
+.examLab{margin:10px 0 12px}
+.examLab h2{margin:12px 0 4px}
+.examNumbers{margin-top:0}.examNumbers a{min-width:42px}
+.examAttempt{margin-top:14px}
+.examResult{scroll-margin-top:12px;outline-offset:4px}
+.examResult h3{margin:18px 0 6px;color:var(--green)}
+.examResult p:empty{display:none}
+.examChoices{align-items:stretch;flex-direction:column}
+.examChoices button{justify-content:flex-start;font-size:16px;font-weight:500;color:var(--ink)}
+.examChoices button:disabled{cursor:default}
+.modelAnswer{font:17px/1.95 var(--serif)}
+.examReason{padding:12px 14px;background:var(--green-soft);margin:12px 0;border-radius:7px;color:#204a32}
+.examChecks{border:0;min-width:0}
+.examChecks legend{font-weight:600;font-size:16px}
+.examChecks label{display:flex;align-items:flex-start;cursor:pointer;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font:15px/1.7 var(--sans)}
+.examChecks input{width:19px;height:19px;margin-top:3px;flex:none;accent-color:var(--green)}
+.examResult button:disabled{opacity:.55;cursor:not-allowed}
+.examSheet{display:none}
+@media(max-width:520px){
+ .examNav a{padding:5px 7px}
+ .examHome{padding:11px 12px}.examHome small{font-size:13px}
+ .examSteps{font-size:15px}
+ .examNumbers{gap:6px}.examNumbers .learnBtn{padding:8px}
+}
+@media print{
+ body.printExam>*:not(.examSheet){display:none!important}
+ body.printExam{padding:0!important;margin:0!important;background:white}
+ .printExam .examSheet{display:block;font:11pt/1.53 var(--sans);color:#292922}
+ .examSheet h1{font:700 23pt/1.55 var(--serif);margin:3pt 0}
+ .examSheet .sheetMeta{display:flex;justify-content:space-between;border-bottom:2pt solid var(--green);padding-bottom:4pt;font:600 10pt/1.4 var(--sans);color:#365740}
+ .examSheet section{border-bottom:.6pt solid #c9c5b6;padding:7pt 0;break-inside:avoid}
+ .examSheet h2{font:650 12pt/1.65 var(--sans);color:#27543b;margin-bottom:2pt}
+ .examSheet .sheetExample{color:#754331;font:10.5pt/1.5 var(--sans);margin-top:3pt}
+ .examSheet .sheetFoot{font:10pt/1.5 var(--sans);margin-top:9pt}
+}
+.examPage a{text-decoration:none;color:var(--accent)}
+.examPage a.primary{color:white}
+.examPage .examNav a[aria-current]{color:#204a32}
+.examPage .examNav a{justify-content:center}
+.examPage a:hover{text-decoration:underline}
+.examPage .examChoices button:disabled{opacity:1}
+@media(max-width:540px){
+ .examNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ .examNav.quickTopics{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .examNav a{padding:4px 0;font-size:14px}
+ .examNav:not(.quickTopics) a:first-child{grid-column:span 2}
+}
+@media print{
+ .examSheet section{padding:9pt 0}
+ .examSheet .sheetExample{margin-top:4pt}
+ .examSheet .sheetFoot{border-top:1pt solid #365740;padding-top:5pt;font-size:10.5pt}
+}
 /* END learning-style */
+#exam{margin:20px 0 32px} @media print{#exam{display:none!important}}
 #workbook{scroll-margin-top:75px;margin:28px 0}
 #workbook:not(.active){display:none}
 #workbook.active{display:block}
@@ -296,6 +366,7 @@ details:not([open]) .ex-a{display:block}
 <label><input type="checkbox" id="onlyStar"> 只看我的重点</label>
 <span style="margin-left:auto" id="starCount"></span>
 </div>
+<a class="workJump" href="#exam">期末答题指南</a>
 <a class="workJump" href="#workbook">闭卷练习与打印</a>
 <!-- nav -->
 <div class="smod" data-smod="m1"><div class="smod-h" data-toggle="m1"><span class="smod-t">模块一　概说</span><span class="smod-c">36</span></div><ul class="smod-l"><li><a href="#m1-16" data-nav="m1-16">古老而年轻的修辞学<span class="nav-star" data-ns="m1-16"></span></a></li>
@@ -467,7 +538,8 @@ details:not([open]) .ex-a{display:block}
 <!-- /summary -->
 <p>教材页码随所标版次。课堂材料、节引与自编例子供理解，完整原文以原书为准。</p>
 <p>顶部可搜术语、例句或编号，点 ☆ 标记，选中文字可高亮。每个模块末尾附自测题。</p>
-<div class="studyActions skipPrint"><a href="#workbook" class="learnBtn primary">闭卷练习</a><a class="learnBtn" href="#m1">开始阅读</a><button type="button" id="printBook" class="learnBtn">打印全书</button></div></div>
+<div class="studyActions skipPrint"><a href="#workbook" class="learnBtn primary">闭卷练习</a><a class="learnBtn" href="#exam">期末答题指南</a><a class="learnBtn" href="#m1">开始阅读</a><button type="button" id="printBook" class="learnBtn">打印全书</button></div></div>
+<section id="exam" aria-label="期末答题指南" hidden></section>
 <section id="workbook" aria-label="闭卷练习"></section>
 <!-- modules -->
 <section class="mod" id="m1"><header class="mod-h">
@@ -2041,7 +2113,7 @@ function doSearch(){
   if(!term){ hideHits(); return; }
   const tl = term.toLowerCase();
   const res = [];
-  for(const e of rankHits(SEARCH,term)){
+  for(const e of rankHits([...SEARCH,...examHits],term)){
     const idx = e.x.toLowerCase().indexOf(tl);
     if(idx >= 0){
       const s = Math.max(0, idx - 36), en = Math.min(e.x.length, idx + term.length + 48);
@@ -2065,7 +2137,9 @@ function doSearch(){
     sn.appendChild(document.createTextNode(r.snip.slice(r.b)));
     b.appendChild(t); b.appendChild(l); b.appendChild(sn);
     b.addEventListener("click", () => {
-      hideHits(); clearHidden(r.i); q.blur(); document.body.classList.remove("nav-open");
+      hideHits(); q.blur(); document.body.classList.remove("nav-open");
+      if (examSearch(r.i)) return;
+      clearHidden(r.i);
       const el = document.getElementById(r.i);
       if(el){ el.scrollIntoView({behavior:"instant"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
     });
@@ -2152,6 +2226,7 @@ function renderPractice(root) {
     if (drillNo.size) action(bar,`还需再练 · ${drillNo.size} 题`,()=>startDrill([...drillNo]),"primary");
     const left=drillIds.filter(n=>!drillNo.has(n)&&!drillOK.has(n));
     action(bar,left.length ? `接着做 · 还有 ${left.length} 题未评` : "重做全部",()=>startDrill(left.length ? left : drillIds));
+    toLink(bar,examLink(),"题型指南与答题模板","learnBtn");
     action(bar,"打印练习册",()=>drillPrint(root));
     const grid=makeEl("div","groupGrid",undefined,root);
     for (const [label,from,end,tip] of GROUPS) {
@@ -2209,11 +2284,755 @@ function renderPractice(root) {
   if (d.reveal) reveal();
   else action(answer,"核对答案",()=>{reveal(); answer.scrollIntoView({block:"nearest"});},"primary");
 }
+
+/* 题型指南：练习题独立于闭卷题本，按固定标识保存自评。 */
+const EXAM = [
+  {
+    "id": "choice",
+    "title": "选择题",
+    "aliases": [
+      "单项选择",
+      "选择题技巧",
+      "单选",
+      "单选题",
+      "易混辨析",
+      "选非"
+    ],
+    "steps": "圈“主要、没有、不属于” → 看关系 → 排干扰",
+    "frame": "先遮住选项，问：靠相似，靠关联，还是把物当人写？再核对题干限定的词句、结构和选项。",
+    "trap": "看到“像”就选比喻，或看到三个逗号就选排比。",
+    "fix": "“他好像迟到了”只是推测。“雨点像鼓槌，敲得窗台咚咚响”，相似点是敲击声，才构成比喻。",
+    "source": "历卷选择题与综合复习课第5–17张",
+    "items": [
+      {
+        "id": "not",
+        "name": "单项选择",
+        "task": "下面哪一句没有使用比喻？",
+        "hint": "",
+        "answer": "门外好像有人在敲门。",
+        "why": "“好像”只表示猜测，并没有拿两种事物作比。其余三句分别用游鱼、火和碎金作喻体。",
+        "checks": [],
+        "refs": [
+          "m5a-10"
+        ],
+        "minimum": 0,
+        "choices": [
+          "风筝像一尾游鱼。",
+          "晚霞是天边的一团火。",
+          "门外好像有人在敲门。",
+          "灯光像撒在江面上的碎金。"
+        ],
+        "correct": 2
+      },
+      {
+        "id": "badge",
+        "name": "单项选择",
+        "task": "“终点线旁，几件白大褂正在给选手检查伤口。”题目只问“白大褂”代指医护人员的依据。",
+        "hint": "",
+        "answer": "服装与穿着者相关",
+        "why": "服装是人物的标志，靠相关性替代，属于借代。句中检查伤口的是穿衣服的人。",
+        "checks": [],
+        "refs": [
+          "m5a-12",
+          "m5a-10"
+        ],
+        "minimum": 0,
+        "choices": [
+          "服装与穿着者相关",
+          "衣服外形像医生",
+          "把衣服当人写",
+          "夸大了医护人员的数量"
+        ],
+        "correct": 0
+      },
+      {
+        "id": "link",
+        "name": "单项选择",
+        "task": "“小路通向山村，山村连着茶园，茶园挨着溪流。”题目强调前句末尾接到后句开头，这是哪种手法？",
+        "hint": "",
+        "answer": "顶针（顶真）",
+        "why": "“山村”“茶园”在相邻分句末尾与开头接续。回环还要看语序是否回转，例如“人护林，林护人”。",
+        "checks": [],
+        "refs": [
+          "m5a-05",
+          "m5a-06"
+        ],
+        "minimum": 0,
+        "choices": [
+          "反语",
+          "对偶",
+          "回环",
+          "顶针（顶真）"
+        ],
+        "correct": 3
+      },
+      {
+        "id": "tone",
+        "name": "单项选择",
+        "task": "“他把钥匙落在屋里，隔着门夸自己：‘我可真周到。’”从字面与实际态度的关系看，主要用了什么？",
+        "hint": "",
+        "answer": "反语",
+        "why": "“周到”是褒义，语境却说明疏忽。用夸奖的字面表达自嘲，构成反语。",
+        "checks": [],
+        "refs": [
+          "m5b-13",
+          "m2-16"
+        ],
+        "minimum": 0,
+        "choices": [
+          "设问",
+          "反语",
+          "拈连",
+          "借代"
+        ],
+        "correct": 1
+      }
+    ]
+  },
+  {
+    "id": "judge",
+    "title": "判断题",
+    "aliases": [
+      "是非题",
+      "判断对错",
+      "判断题技巧",
+      "绝对词",
+      "正误"
+    ],
+    "steps": "拆成小判断 → 核必要条件 → 找反例",
+    "frame": "先圈“只、一定、都、必须”。分开验证前后两句，试着举一个反例，再把错处改对。",
+    "trap": "看到“必须”就判错。定义里的必要条件也可以用“必须”。",
+    "fix": "“比喻必须有相似点”成立；“比喻必须带‘像’”不成立。“晚霞是一团火”是暗喻，也有相似点。",
+    "source": "历卷判断题与综合复习课第7–17张",
+    "items": [
+      {
+        "id": "same",
+        "name": "快速判断",
+        "task": "暗喻可以不用“像”，但喻体和本体之间仍要有相似点。",
+        "hint": "",
+        "answer": "正确",
+        "why": "如“星星是夜空的眼睛”，星星与眼睛都有明亮、闪动的特点。必要条件是相似关系，不是某一个字。",
+        "checks": [],
+        "refs": [
+          "m5a-10"
+        ],
+        "minimum": 0,
+        "choices": [
+          "正确",
+          "错误"
+        ],
+        "correct": 0
+      },
+      {
+        "id": "ask",
+        "name": "快速判断",
+        "task": "只要问句后没有写出答案，就一定是反问。",
+        "hint": "",
+        "answer": "错误",
+        "why": "反问借问句表达确定判断。设问也可以把答案留给读者思考；而普通问句可能真在求答。判断要看发问目的。",
+        "checks": [],
+        "refs": [
+          "m5b-06",
+          "m8-11"
+        ],
+        "minimum": 0,
+        "choices": [
+          "正确",
+          "错误"
+        ],
+        "correct": 1
+      },
+      {
+        "id": "together",
+        "name": "快速判断",
+        "task": "“风伸出手，轻轻敲了敲窗。”只因没有“人”字，就可以排除拟人。",
+        "hint": "",
+        "answer": "错误",
+        "why": "“伸出手”“敲窗”把风当人写，正是拟人。判断看对象被赋予的动作或情态。",
+        "checks": [],
+        "refs": [
+          "m5a-11"
+        ],
+        "minimum": 0,
+        "choices": [
+          "正确",
+          "错误"
+        ],
+        "correct": 1
+      },
+      {
+        "id": "also",
+        "name": "快速判断",
+        "task": "同一组句子可以既有排比，又有反复。",
+        "hint": "",
+        "answer": "正确",
+        "why": "“等一封信，等一趟车，等一个答复。”三个短语结构相近、内容相关，构成排比；反复使用“等”，又突出了等待的心情。",
+        "checks": [],
+        "refs": [
+          "m5a-04",
+          "m5b-02"
+        ],
+        "minimum": 0,
+        "choices": [
+          "正确",
+          "错误"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "id": "case",
+    "title": "案例分析",
+    "aliases": [
+      "案例分析题",
+      "案例题",
+      "简析题",
+      "广告语",
+      "演讲",
+      "网络流行语",
+      "语义修辞",
+      "社会意义",
+      "表达效果"
+    ],
+    "steps": "先看问什么 → 找用词证据 → 联系对象和目的",
+    "frame": "“〔原词〕”用了〔手法〕，通过〔具体关系〕突出〔特点〕。放在〔场合〕，它让〔对象〕注意到〔理念、关系或心态〕。",
+    "trap": "“用了回环，朗朗上口。”漏答了内容和意图。",
+    "fix": "“人护林，林护人”用回环，把人与林的位置对调，写出相互保护的关系，让听众明白护林也在保护自己。",
+    "source": "历卷案例分析与综合复习课第6–19张",
+    "items": [
+      {
+        "id": "ad",
+        "name": "广告语：落到服务特点",
+        "task": "夜间公交海报写着：“末班车，是这座城留给晚归人的一盏灯。”指出手法，并说明它怎样传达服务理念。",
+        "hint": "先找本体和喻体，再想晚归的人担心什么。“灯”除了照明，还能带来什么感受？",
+        "answer": "这句话用暗喻，把末班车比作一盏灯。夜里的灯给人指引，末班车也给晚归的人一条回家的路。“留给”写出被照顾的感觉，让乘客从一句话里读到这项服务对夜归者的体贴。",
+        "why": "判断要落在“末班车是灯”这个关系上；效果要回到乘客和服务。不能从一句广告推出“公交全天运行”。",
+        "checks": [
+          "指出手法与两个对象",
+          "说清共同点",
+          "联系晚归者解释服务理念，不虚构承诺"
+        ],
+        "refs": [
+          "m5a-10",
+          "m6-05"
+        ],
+        "minimum": 0
+      },
+      {
+        "id": "speech",
+        "name": "讲话：看关系怎么变",
+        "task": "社区志愿者动员会上，发言人说：“你温暖社区，社区温暖你。”指出两种修辞，分析它们如何说明志愿者和社区的关系。",
+        "hint": "把前后两个主语和宾语画出来，再比较两句的字数和结构。",
+        "answer": "“你”和“社区”互换位置，构成回环，写出居民为社区付出，也从社区获得关怀。两句都是五个字，主谓宾结构相同，又构成对偶，读来整齐有力。这样的表达把志愿服务讲成了彼此照顾的关系，比单方面要求奉献更容易引起听众共鸣。",
+        "why": "回环看次序倒换，对偶看字数和结构。两种手法可以兼用；动员讲话还要回答“为什么听众愿意参加”。",
+        "checks": [
+          "指出位置倒换和字数、结构相称",
+          "分别说明回环与对偶的作用",
+          "解释互助关系和动员效果"
+        ],
+        "refs": [
+          "m5a-06",
+          "m5a-02",
+          "m1-11"
+        ],
+        "minimum": 0
+      },
+      {
+        "id": "social",
+        "name": "流行语：从词义到社会文化意义",
+        "task": "同学在群里说：“连着开了三场会，我的社交电量只剩百分之一。”分析“社交电量”的意义变化，再谈谈这种表达的社会文化意义。",
+        "hint": "先解释手机的“电量”和人的“电量”像在哪里。再想：为什么群里的同学一看就懂？这样说比直接说“不想再聊了”好在哪里？",
+        "answer": "①词义：“电量”原指电池里储存的电，这里用来比喻与人交往的精力。两者都会消耗，也能补充。“百分之一”把疲惫写成一眼能看懂的低电量提醒。\n②社会文化意义：看手机电量是大家熟悉的日常经验，借它说累，群友容易理解。这种自嘲也给自己留出了休息的余地，让人能表达交往的限度，又不至于让同伴觉得受到冷落。",
+        "why": "从词义写到大家共有的生活经验，再说这种说法帮人解决了什么交往难题。只凭一句话，不能断言所有年轻人都排斥交往。",
+        "checks": [
+          "解释原义、语境义与相似点",
+          "说出百分比带来的效果",
+          "从共同经验解释交往心态，不过度推断"
+        ],
+        "refs": [
+          "m2-07",
+          "m2-05",
+          "m5a-10"
+        ],
+        "minimum": 0
+      }
+    ]
+  },
+  {
+    "id": "poem",
+    "title": "诗词鉴赏",
+    "aliases": [
+      "诗歌赏析题",
+      "诗歌鉴赏",
+      "诗词鉴赏",
+      "古诗赏析",
+      "诗词赏析",
+      "赏析题",
+      "赏析模板",
+      "意象",
+      "赏析",
+      "诗歌",
+      "诗词",
+      "诗歌赏析",
+      "诗词鉴赏题",
+      "古诗鉴赏",
+      "古诗词鉴赏"
+    ],
+    "steps": "找意象 → 引字词讲手法 → 辨情感 → 说效果",
+    "frame": "诗中以〔意象〕写出〔氛围〕。“〔原词〕”运用〔手法〕，把〔对象〕写得〔具体特点〕，流露〔情感〕，让人〔看到或感到什么〕。",
+    "trap": "“运用夸张，生动形象，感情丰富。”换一首诗照样能用。",
+    "fix": "李白写“白发三千丈”，用夸张把无形的愁换成量得出的长度。白发长得惊人，愁也就深得可感。",
+    "source": "综合复习课第18–19、28–33张（五个信息点与四步成段）",
+    "items": [
+      {
+        "id": "spring",
+        "name": "整首诗怎样分点",
+        "task": "杜甫《春夜喜雨》\n好雨知时节，当春乃发生。\n随风潜入夜，润物细无声。\n野径云俱黑，江船火独明。\n晓看红湿处，花重锦官城。\n从全诗找出两处不同的修辞，结合具体词句说明它们如何表现“喜”。",
+        "hint": "从开头和夜景各取一处。“知”是谁的动作？“俱黑”和“独明”是什么关系？最后看看诗人盼着清晨见到什么。",
+        "answer": "①“好雨知时节”用拟人，让春雨像懂得农时的人，赶在万物需要水的时候到来，写出惊喜和赞许。“潜”“细无声”又写出雨来得轻、滋润得悄然。\n②“野径云俱黑，江船火独明”两句构成对偶，又用黑与明作对照。只有一点船火亮着，越发显出雨云浓密。诗人盼这场好雨下得久些，看见这样的夜色，心里便多了一份欣喜。\n③结尾转向想象，明早花朵饱含雨水，满城花色更浓。一个“重”字把润物的结果写出来，喜悦由雨来得及时，推进到对雨后春色的期待。",
+        "why": "前两点各有引句、手法和效果。末句用想象收束全诗，不把“想象”硬算成另一个辞格。只解释一处，答不完“从全诗”的要求。",
+        "checks": [
+          "至少两处手法有原词证据",
+          "说明静夜画面怎样形成",
+          "把“好雨”和雨后想象连到“喜”上"
+        ],
+        "refs": [
+          "m5a-11",
+          "m5a-02",
+          "m5a-03"
+        ],
+        "minimum": 0
+      },
+      {
+        "id": "water",
+        "name": "比喻与夸张分开说",
+        "task": "李白《望庐山瀑布》\n飞流直下三千尺，疑是银河落九天。\n两种修辞怎样配合？写成一段，不要只列名称。",
+        "hint": "“三千尺”能当作实测吗？“银河”让你看到的水有什么特点？再抓“直下”和“落”两个动作。",
+        "answer": "诗人写眼前飞瀑，又联想到天上的银河。“三千尺”以夸张突出落差之大；“银河”把飞瀑比作一道从天而降的银光，写出水色明亮、气势磅礴。两个“向下”的动作把视线从高处引到眼前，传达了诗人面对壮景的惊叹。",
+        "why": "夸张回答“有多高”，比喻回答“看起来怎样”。写具体效果时可直接引“直下”“落”，让读者看到水势。",
+        "checks": [
+          "引出“三千尺”和“银河”",
+          "把夸张、比喻和各自效果一一配对",
+          "由壮景推到惊叹，写成完整一段"
+        ],
+        "refs": [
+          "m5a-10",
+          "m5b-13"
+        ],
+        "minimum": 0
+      },
+      {
+        "id": "desert",
+        "name": "对偶怎样构图",
+        "task": "王维《使至塞上》\n大漠孤烟直，长河落日圆。\n句中哪几处相对？这种安排怎样写出边塞景象？",
+        "hint": "把两句都切成“二、二、一”，上下对读。“孤”“直”“圆”带来怎样的线条和空间感？",
+        "answer": "大漠与长河、孤烟与落日、直与圆相对，构成对偶。开阔的沙漠中一道烟柱直上，长河尽头一轮落日浑圆。直线与圆形相映，让边塞的辽阔、静穆有了清楚的轮廓。“孤”字又给雄浑的景色添了一丝孤寂。",
+        "why": "结构类手法先写对应关系。这一联可以从构图、节奏入手，不必硬填“把什么比作什么”，也不宜直接断定诗人绝望。",
+        "checks": [
+          "写出至少两组对应的字词",
+          "说明线条、形状或节奏的作用",
+          "情绪判断有字词依据"
+        ],
+        "refs": [
+          "m5a-02",
+          "m1-32"
+        ],
+        "minimum": 0
+      },
+      {
+        "id": "dew",
+        "name": "换一首自己试",
+        "task": "白居易《暮江吟》\n可怜九月初三夜，露似真珠月似弓。\n“可怜”在这里指可爱、值得喜爱。结合两处“似”赏析这幅夜景。",
+        "hint": "不要只说“两处明喻”。真珠与露珠像在哪里？弓与月又像在哪里？",
+        "answer": "诗人选取秋夜的露珠和新月，两个“似”字连用，把露珠比作真珠，写出晶莹的光泽；把初三的新月比作弓，勾出纤细的弧线。视线从地面移到天空，光泽和形状相互映衬，写出了秋夜的清美，也回应了“可怜”中流露的喜爱。",
+        "why": "“真珠”即珍珠。两处相似点不同：一处看光泽，一处看形状。情感从“可怜”读出，不能仅凭“秋”字就断为悲凉。",
+        "checks": [
+          "能分清两组本体和喻体",
+          "写出两个不同的相似点",
+          "引用“可怜”解释情感"
+        ],
+        "refs": [
+          "m5a-10",
+          "m1-32"
+        ],
+        "minimum": 0
+      }
+    ]
+  },
+  {
+    "id": "essay",
+    "title": "写作题",
+    "aliases": [
+      "作文",
+      "作文题",
+      "写作",
+      "片段写作",
+      "写作模板",
+      "作文模板",
+      "记叙文",
+      "400字作文",
+      "400字",
+      "宣传文案",
+      "标语",
+      "写作技巧"
+    ],
+    "steps": "定一个主题 → 写一件事 → 让细节收尾",
+    "frame": "开头让人物入场，中间用一次选择写出转折，结尾用动作照应开头。若要求分析，另起一段：“〔原句〕”用〔手法〕写出〔特点〕，表现〔主题〕。",
+    "trap": "“我终于懂得了责任的伟大。”主题有了，行动没写。",
+    "fix": "“散场时我催他快走，出门前却又跑回去摆齐最后一把椅子。”分析：用前后对照写出我从逃避到担责的变化。",
+    "source": "综合复习课第34–37张；历卷写作评分要点",
+    "items": [
+      {
+        "id": "chair",
+        "name": "从一个动作写成一篇散文",
+        "task": "练习题：以“活动结束以后”为起点，围绕“责任”自拟题目，写一篇不少于500字的散文，至少用五种修辞，并在文末分析用法。\n可先做课堂短练：写不少于400字的片段，至少用三种手法。两档都是练习目标，正式作答看题面。",
+        "hint": "先列三行：起初我想____，直到我看见____，最后我____。再想：哪些动作能让人看出“责任”？让同一件物品在开头和结尾各出现一次。题目、提纲和文末分析都不算进本题正文。",
+        "answer": "最后一排椅子\n\n散场的铃声刚停，我已经把书包甩上了肩。礼堂门口挤满了人，走廊里全是笑声。小满蹲在最后一排，正费劲地撕贴在椅背上的姓名条。我朝他挥了挥手里的两张电影票：“再磨蹭，开头就看不着了。”\n\n他没有抬头，只问了一句：“明早来开会的人，也照着咱们的名字坐吗？”\n\n我回头一看。台上的灯已经熄了，几十张白纸条还在昏暗里亮着，像一排排没闭上的眼睛。下午布置会场时，是我拍着胸脯答应老师，散场后一定把礼堂恢复原样的。刚才我还特意绕到台前，把落在讲台上的两支笔收进了盒子。至于最后一排，我压根儿没回过头。\n\n我摸了摸口袋里的票。赶得上电影，就能把这里留给小满一个人吗？下午领胶带的时候，我说的是“我来，我来”，谁也没跟我抢。怎么到了收拾的时候，我倒悄悄把这个“我”字抹掉了呢？\n\n我把电影票塞回口袋，蹲到小满旁边。纸条贴得很牢，指甲刚挑起一个角，它就扯着胶带赖在椅背上。我去水房借来两条毛巾，一条浸湿，一条留干。先把纸条捂软，再沿着边一点点揭开，最后拿干毛巾抹掉水痕。小满从左边往右，我从右边往左。等两条毛巾在正中间那把椅子上碰头，门外的笑声早就听不见了。\n\n我攥着那团湿纸，想起下午把一张张名字贴上去时，小满站在讲台上，替我从远处看它们贴歪了没有。原来那些我以为自己一个人就干完了的活儿，总有他在另一头搭着手。\n\n小满站起来问：“这回能走了吧？”\n\n我走到台前，学着下午老师的样子往下看。第一排齐了，第二排齐了，最后一排也齐了。我刚要点头，看见过道边有一把椅子还斜着，便跑回去，把它轻轻推了进去。",
+        "why": "文末分析示范\n①“像一排排没闭上的眼睛”把纸条比作眼睛，写出我逃避责任时的心虚。\n②“就能把这里留给小满一个人吗”用反问否定独自离开，推动心理转变。\n③“我来，我来”反复写出最初抢着做事的热情，反衬散场时的退缩。\n④“赖在椅背上”把纸条当人写，用拟人表现清理的费劲。\n⑤“第一排齐了，第二排齐了，最后一排也齐了”用排比，写出我逐排检查的认真。\n⑥开头急着走，结尾主动跑回去摆椅子，用前后对照把责任心的变化落到行动上。",
+        "checks": [
+          "主题明确，体裁、标题、字数符合所选练习要求",
+          "人物行动前后有变化，结构完整，语体一致",
+          "能在文中找到足量且不同的手法，每处都自然",
+          "如要求文末分析，逐处写出原句、手法、效果"
+        ],
+        "refs": [
+          "m5a-03",
+          "m5a-10",
+          "m5a-11",
+          "m5a-04",
+          "m5b-06",
+          "m5b-02"
+        ],
+        "minimum": 500
+      },
+      {
+        "id": "repair",
+        "name": "换成校园文案",
+        "task": "周五下午三点，校园修理社在东广场免费为同学修补书包。写一句标语和一小段邀请文案，要求自然用两种修辞，并注明手法。不添加题目没给出的承诺。",
+        "hint": "标语抓住“旧书包还能用”，正文写清时间、地点、对象、服务。想一想什么部位最常坏，怎样提醒同学带过来？这道是应用写作拓展，按本题要求标注手法即可。",
+        "answer": "标语：缝好破口，背起明天。\n文案：你的书包是不是也累了？周五下午三点，带它来东广场吧！校园修理社为同学们免费修补书包。把松开的背带缝牢，把裂开的袋口补好，把陪你走过长路的老朋友带回家。（拟人、排比）",
+        "why": "“累了”“老朋友”让旧书包有了人的情态；末尾三个“把”字句层层推进。标语吸引注意，正文才负责让同学知道怎么参加。",
+        "checks": [
+          "标语和正文两部分齐全",
+          "时间、地点、主办者、服务、对象、费用准确",
+          "两种修辞自然，标注与原文一致"
+        ],
+        "refs": [
+          "m6-05",
+          "m1-36",
+          "m5a-04"
+        ],
+        "minimum": 0
+      }
+    ]
+  },
+  {
+    "id": "rewrite",
+    "title": "改写题",
+    "aliases": [
+      "创意改写",
+      "改写模板",
+      "改写题模板",
+      "句子改写",
+      "语体改写",
+      "仿写",
+      "语体得体",
+      "语言修改",
+      "改写"
+    ],
+    "steps": "圈事实 → 选手法 → 读一遍，核条件",
+    "frame": "原句里有谁、何时、做了什么？先照实写，再选一个细节：像什么、在做什么。若要求标注，文末写出手法名称。",
+    "trap": "原句说“门卫给晚归同学留了伞”，改成“雨伞像花一样美”就丢了人物和用途。",
+    "fix": "“门卫把伞留给晚归的同学。门边那把蓝伞，替他值着夜班。”用拟人写出门卫离开后仍在的关照。",
+    "source": "综合复习课第20–27张（创意改写、语体得体）",
+    "items": [
+      {
+        "id": "lamp",
+        "name": "把叙述写成散文",
+        "task": "原句：毕业那年，姐姐把旧台灯留给我。五年过去了，我还在用它读书。\n改成不少于50字的白话散文，用两种修辞写出牵挂，文末注明手法。",
+        "hint": "先圈出“毕业那年、姐姐、旧台灯、五年、还在读书用”。灯光的形状像什么？台灯能替谁做什么？",
+        "answer": "毕业那年，姐姐把旧台灯留给了我。五年过去了，夜里我还在这盏灯下读书。暖黄的光像一条小毯子，盖住摊开的书页。我翻到哪一页，它就陪我读到哪一页。（比喻、拟人）",
+        "why": "“小毯子”写光的颜色和暖意，“陪我读”给灯人的动作。结尾把牵挂落在一次次翻页上。",
+        "checks": [
+          "人物、时间、物件和用途都在",
+          "能指出两种手法分别落在哪几个字上",
+          "字数达标，按要求注明手法，感情没有喊出来"
+        ],
+        "refs": [
+          "m5a-10",
+          "m5a-11",
+          "m6-09"
+        ],
+        "minimum": 50
+      },
+      {
+        "id": "notice",
+        "name": "同一句话换三种语气",
+        "task": "图书馆要求“进阅览室前将手机调为静音”。分别写成正式公告、同伴提醒、幽默标语。三版都要说清地点、时机和动作。",
+        "hint": "公告直接说规定；提醒用商量的口吻；幽默可以把手机当人写，但动作要清楚。",
+        "answer": "正式：请在进入阅览室前将手机调至静音。\n亲切：进阅览室前，咱们把手机调成静音吧，谢谢！\n幽默：进阅览室前，让手机也学会轻声读书吧——请先调成静音。",
+        "why": "三种说法都保留了“进入前”和“静音”。幽默只给手机添情态，不拿读者开玩笑，也没把静音偷换成关机。",
+        "checks": [
+          "三版都能单独读懂",
+          "语气确有变化，要求强度不变",
+          "没有讽刺读者或增加规定"
+        ],
+        "refs": [
+          "m6-01",
+          "m6-02",
+          "m8-27"
+        ],
+        "minimum": 0
+      },
+      {
+        "id": "parallel",
+        "name": "仿写一组排比",
+        "task": "把“学校的旧书摊让不同的人各有收获”展开为三个结构相近、意思不重复的分句。每句写出一个人物和一项收获。",
+        "hint": "试用“在旧书摊，谁从什么里找到了什么”。先列三对“人和书”，再动笔。",
+        "answer": "在旧书摊，新生从一本旧地图里找到了上山的小路；在旧书摊，孩子从一本连环画里找到了会说话的狐狸；在旧书摊，毕业生从一本旧诗集里找到了自己当年的批注。",
+        "why": "三个分句主干相近，又写出了路线、想象和回忆三层不同的收获。只把“高兴”换成“开心、快乐”，内容仍在原地打转。",
+        "checks": [
+          "至少三个分句，结构相近",
+          "对象和收获各有变化",
+          "全句都围绕旧书摊的收获"
+        ],
+        "refs": [
+          "m5a-04",
+          "m8-23"
+        ],
+        "minimum": 0
+      }
+    ]
+  }
+];
+const examTopics = new Map(EXAM.map(t => [t.id,t]));
+const examItems = new Map(EXAM.flatMap(t=>t.items.map(item=>[item.id,{topic:t,item}])));
+const EXAM_KEY = "hx_exam_v1";
+const examStatus = new Map(Object.entries(readData(EXAM_KEY,{}))
+  .filter(([id,v]) => examItems.has(id) && (v==="again" || v==="done")));
+const examAgain = new Set([...examStatus].filter(([,v])=>v==="again").map(([id])=>id));
+const examHits = [{i:"exam",t:"期末答题指南",l:"5 类题与改写专项",aliases:["答题指南","复习指南","答题模板","答题技巧","考试技巧"],x:"期末答题指南 复习指南 答题模板 答题技巧 考试技巧"}];
+for (const g of EXAM) {
+  examHits.push({i:"exam-"+g.id,t:g.title+" · 答题指南",l:"步骤、示范、动笔练",
+    aliases:[g.title,...g.aliases],x:[g.title,...g.aliases,g.steps,...g.items.map(x=>x.name)].join(" ")});
+}
+function examLink(id="") {return examBase+(id?(examBase==="#exam"?"-":"/")+id:"");}
+function examSearch(hit) {
+  if (!hit.startsWith("exam")) return false;
+  showExamPath(hit.slice(5));
+  return true;
+}
+function saveExam(id,ok) {
+  examStatus.set(id,ok?"done":"again");
+  if (ok) examAgain.delete(id); else examAgain.add(id);
+  writeStore(EXAM_KEY, JSON.stringify(Object.fromEntries(examStatus)));
+}
+const examDrafts=new Map();
+function examDraft(id) {
+  if (!examDrafts.has(id)) {
+    let text="";
+    try { text=sessionStorage.getItem("hx_exam_draft_"+id)||""; } catch {}
+    examDrafts.set(id,text);
+  }
+  return examDrafts.get(id);
+}
+function examHeader(root) {
+  const bar=makeEl("div","studyActions spread examTop",undefined,root);
+  makeEl("span","eyebrow","汉语修辞学　/　期末",bar);
+  action(bar,"打印一页指南",printExam);
+}
+function examOverview(root) {
+  makeEl("h1","","期末答题指南",root);
+  makeEl("p","lead","按往届卷的五类题型和课堂改写专项，设计了 "+examItems.size+" 道练习。练答法，不猜考点。字数和手法数量看题面。",root);
+  const quick=makeEl("nav","examNav quickTopics",undefined,root);
+  quick.setAttribute("aria-label","直接练一类题");
+  EXAM.forEach(g=>toLink(quick,examLink(g.id),g.title));
+  if (examAgain.size) toLink(root,examLink([...examAgain][0]),"复练未掌握 · "+examAgain.size+" 题","learnBtn primary");
+  EXAM.forEach((g,i)=>{
+    const box=makeEl("section","examGroup",undefined,root);
+    const title=makeEl("h2","",undefined,box);
+    toLink(title,examLink(g.id), (i<5?"0"+(i+1):"专项")+"　"+g.title+"　›");
+    makeEl("strong","examSteps",g.steps,box);
+    makeEl("p","",g.frame,box);
+    const n=g.items.filter(q=>examStatus.get(q.id)==="done").length;
+    const meta=makeEl("div","examMeta",undefined,box);
+    makeEl("span","studySmall","已掌握 "+n+" / "+g.items.length,meta);
+    toLink(meta,examLink(g.id),"看例子，练一题 →","learnBtn");
+  });
+  makeEl("p","studySmall","交卷前：核题号与否定词，检查每个小问。要求“分析”时，别只写手法名称。",root);
+}
+function printExam(){
+  document.querySelector(".examSheet")?.remove();
+  const sheet=makeEl("section","examSheet",undefined,document.body);
+  const meta=makeEl("div","sheetMeta","汉语修辞学　/　期末复习",sheet);
+  makeEl("span","","考前速查",meta);
+  makeEl("h1","","五类题怎么答",sheet);
+  makeEl("p","","先圈题干里的动词和限制。问手法要有字词证据，问效果要说清对谁、有什么用。",sheet);
+  EXAM.forEach((g,i)=>{
+    const row=makeEl("section","",undefined,sheet);
+    makeEl("h2","",(i<5?"0"+(i+1):"专项")+"　"+g.title+"　　"+g.steps,row);
+    makeEl("p","",g.frame,row);
+    makeEl("p","sheetExample","例　"+g.fix,row);
+  });
+  makeEl("p","sheetFoot","交卷前　核对漏答、字数、手法数量、文末标注或分析。按课堂和往届题型整理，具体要求看题面。",sheet);
+  document.body.classList.add("printExam");
+  const cleanup=()=>{sheet.remove();document.body.classList.remove("printExam");};
+  window.addEventListener("afterprint",cleanup,{once:true});
+  window.print();
+}
+function examDraftBox(card,item) {
+  const box=makeEl("textarea","draft",undefined,card);
+  box.rows=item.id==="chair"?10:4;
+  box.setAttribute("aria-label","我的作答");
+  box.placeholder="先在这里写，也可以写在纸上。";
+  box.value=examDraft(item.id);
+  const count=makeEl("p","studySmall",undefined,card);
+  const status=makeEl("p","sourceNote","草稿只在当前标签页暂存。",card);
+  function update() {
+    const n=(box.value.match(/[\p{L}\p{N}]/gu)||[]).length;
+    count.textContent="约 "+n+" 字（不计标点与空格）"+(item.minimum?"，正文另核，题目和分析不计入。":"");
+  }
+  box.oninput=()=>{
+    examDrafts.set(item.id,box.value); update();
+    try { sessionStorage.setItem("hx_exam_draft_"+item.id,box.value); }
+    catch {status.textContent="无法暂存草稿，刷新前请另存。";}
+  };
+  update();
+}
+function examExercise(root,g,item) {
+  const panel=makeEl("section","studyCard examLab",undefined,root);
+  const pos=g.items.indexOf(item);
+  const links=makeEl("nav","examNumbers",undefined,panel);
+  links.setAttribute("aria-label","本组练习");
+  makeEl("span","eyebrow","换题",links);
+  g.items.forEach((q,i)=>{
+    const state=examStatus.get(q.id), name=(i+1)+(state==="again"?" 再练":state==="done"?" ✓":"");
+    const link=toLink(links,examLink(q.id),name,"learnBtn"+(q===item?" primary":""));
+    link.setAttribute("aria-label","第"+(i+1)+"题 "+q.name+(state==="again"?" 待复练":state==="done"?" 已掌握":""));
+    if (q===item) link.setAttribute("aria-current","step");
+  });
+  makeEl("h2","",item.name,panel);
+  makeEl("p","examText",item.task,panel);
+  const response=makeEl("div","examAttempt",undefined,panel);
+  const result=makeEl("section","examResult",undefined,panel);
+  result.tabIndex=-1;
+  function grade(ok) {
+    saveExam(item.id,ok);
+    const tag=links.querySelector('[aria-current]');
+    tag.textContent=(pos+1)+(ok?" ✓":" 再练");
+    tag.setAttribute("aria-label","第"+(pos+1)+"题 "+item.name+(ok?" 已掌握":" 待复练"));
+    feedback.textContent=ok?"已标为掌握。":"已加入复练。下次先不看示范，再独立作答。";
+  }
+  const feedback=makeEl("p","checkText",undefined,result);
+  feedback.setAttribute("role","status");
+  function reveal(picked) {
+    const auto=!!item.choices;
+    result.replaceChildren();
+    if (auto) {
+      const right=picked===item.correct;
+      grade(right);
+      makeEl("h3","",right?"答对了":"再想想",result);
+      const pickedText=right?"":"你的选择："+item.choices[picked]+"\n";
+      makeEl("p","examText",pickedText+"参考答案："+item.answer,result);
+    } else {
+      makeEl("h3","","参考写法",result);
+      makeEl("p","examText modelAnswer",item.answer,result);
+    }
+    makeEl("p","examReason",item.why,result);
+    if (!auto) {
+      const list=makeEl("fieldset","examChecks",undefined,result);
+      makeEl("legend","","对照自己的答案逐项勾选",list);
+      const checks=item.checks.map(s=>{
+        const label=makeEl("label","",undefined,list);
+        const input=makeEl("input","",undefined,label);
+        input.type="checkbox";
+        makeEl("span","",s,label);
+        return input;
+      });
+      const ops=makeEl("div","studyActions",undefined,result);
+      action(ops,"还需再练",()=>grade(false));
+      const done=action(ops,"已逐项做到",()=>grade(true),"primary");
+      done.disabled=true;
+      list.onchange=()=>{done.disabled=!checks.every(check=>check.checked);};
+    }
+    result.append(feedback);
+    const nav=makeEl("div","studyActions",undefined,result);
+    action(nav,"再做本题",()=>renderExam(root,item.id));
+    const next=[...examAgain].find(x=>x!==item.id);
+    if (next) toLink(nav,examLink(next),"复练下一题","learnBtn");
+    if (pos+1<g.items.length) toLink(nav,examLink(g.items[pos+1].id),"下一题 →","learnBtn primary");
+    else toLink(nav,examLink(),"回到题型指南","learnBtn primary");
+    const refs=makeEl("div","studyLinks",undefined,result);
+    item.refs.forEach(id=>toLink(refs,studyURL(id),studyTitle(id)));
+    result.focus({preventScroll:true});
+    result.scrollIntoView({block:"start"});
+  }
+  if (item.choices) {
+    response.classList.add("examChoices");
+    item.choices.forEach((text,i)=>{
+      action(response,"ABCD"[i]+"　"+text,()=>{
+        [...response.children].forEach((b,k)=>{
+          b.disabled=true;
+          if (k===item.correct) b.textContent="✓ "+b.textContent;
+          else if (k===i) b.textContent="✗ "+b.textContent;
+        });
+        reveal(i);
+      });
+    });
+  } else {
+    examDraftBox(response,item);
+    const help=makeEl("details","taskList",undefined,response);
+    makeEl("summary","","想不出时看提示",help);
+    makeEl("p","studySmall",item.hint,help);
+    const button=action(response,"看示范与自查",()=>{button.remove();reveal();},"primary");
+  }
+}
+function renderExam(root,path="") {
+  root.replaceChildren();
+  root.classList.add("studyPage","examPage");
+  examHeader(root);
+  const g=examTopics.get(path)||examItems.get(path)?.topic;
+  if (!g) examOverview(root);
+  else {
+    const item=examItems.get(path)?.item||g.items[0];
+    const nav=makeEl("nav","examNav",undefined,root);
+    nav.setAttribute("aria-label","按题型复习");
+    toLink(nav,examLink(),"总览");
+    EXAM.forEach(t=>{
+      const a=toLink(nav,examLink(t.id),t.title);
+      if(g===t) a.setAttribute("aria-current","page");
+    });
+    makeEl("h1","",g.title,root);
+    makeEl("strong","examSteps",g.steps,root);
+    makeEl("p","examFrame",g.frame,root);
+    const tip=makeEl("details","examTip",undefined,root);
+    makeEl("summary","",item.choices?"易错对照：判断依据在哪里":"易错对照：怎样写得更具体",tip);
+    makeEl("p","",g.trap,tip); makeEl("p","",g.fix,tip);
+    examExercise(root,g,item);
+    makeEl("p","sourceNote",g.source+"。示范为教学整理，字数和具体要求请看题面。",root);
+  }
+  studyScroll(root);
+}
 /* END workbook */
 
 const studyURL=id=>"#"+id, studyTitle=id=>kpById.get(id).t, studyScroll=el=>el.scrollIntoView();
+const examBase="#exam", examSection=$("#exam");
+function showExamPath(path) {
+  const target=examLink(path);
+  if (location.hash!==target) history.pushState(null,"",target);
+  openExam();
+}
+function openExam(){
+  const path=location.hash.slice(6);
+  examSection.hidden=false;
+  workbook.classList.remove("active");
+  renderExam(examSection,path);
+}
+const isExamURL=()=>location.hash==="#exam"||location.hash.startsWith("#exam-");
 const workbook=$("#workbook");
 function openPractice() {
+  examSection.hidden=true;
   workbook.classList.add("active");
   renderPractice(workbook); studyScroll(workbook);
 }
@@ -2221,6 +3040,9 @@ document.addEventListener("click", ev=>{
   const a=ev.target.closest("a[href^='#']");
   if (!a) return;
   document.body.classList.remove("nav-open");
+  if (a.hash==="#exam"||a.hash.startsWith("#exam-")) {
+    ev.preventDefault();showExamPath(a.hash.slice(6));return;
+  }
   if (a.hash==="#workbook") {
     ev.preventDefault();history.pushState(null,"","#workbook");openPractice();
   } else if (validKp(a.hash.slice(1))) clearHidden(a.hash.slice(1));
@@ -2228,7 +3050,7 @@ document.addEventListener("click", ev=>{
 function clearHidden(id) {
   if (!stars.has(id)) {$("#onlyStar").checked=false;document.body.classList.remove("filter-stars");}
 }
-window.addEventListener("hashchange",()=>{if(location.hash==="#workbook") openPractice();});
+window.addEventListener("hashchange",()=>{if(location.hash==="#workbook") openPractice();else if(isExamURL()) openExam();});
 $("#printBook").onclick=()=>{document.body.classList.remove("printTasks");window.print();};
 workbook.addEventListener("click",ev=>{if(ev.target.closest("button")?.textContent==="打印题本和答案") document.body.classList.add("printTasks");},true);
 let printOpened=[];
@@ -2237,6 +3059,7 @@ window.addEventListener("beforeprint",()=>{
   printOpened.forEach(det=>det.open=true);
 });
 window.addEventListener("afterprint",()=>{ printOpened.forEach(det=>det.open=false); document.body.classList.remove("printTasks"); });
+if(isExamURL()) openExam();
 if(location.hash==="#workbook")openPractice();
 /* ---------- initial ---------- */
 paintStars();

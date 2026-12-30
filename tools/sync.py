@@ -85,6 +85,21 @@ def check_data(data, source):
     for key in ("outline", "weeks", "edition", "practice"):
         assert all(all(row) and set(row[-1]) <= all_ids for row in data[key])
     assert len(data["practice"]) == 40
+    topics = constant(source, "EXAM")
+    seen = {g["id"] for g in topics}
+    assert len(seen) == len(topics)
+    for g in topics:
+        assert all(g[k] for k in ("items","frame","steps","title","source","trap","fix"))
+        for task in g["items"]:
+            assert task["id"] not in seen and task["refs"] and set(task["refs"]) <= all_ids
+            assert all(task[k] for k in ("name","task","answer","why"))
+            seen.add(task["id"])
+            if "choices" in task:
+                assert 0 <= task["correct"] < len(task["choices"])
+                assert task["choices"][task["correct"]] == task["answer"]
+            else:
+                assert task["checks"] and all(task["checks"]) and task["hint"]
+
     for q in constant(source, "GUESS"):
         assert len(set(q["o"])) == 4 and q["a"] in q["o"] and q["ref"] in all_ids
     for q in constant(source, "FIX_POOL"):
