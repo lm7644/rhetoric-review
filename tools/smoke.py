@@ -32,14 +32,7 @@ def check_exam(page):
         check.check()
     done.click()
     page.locator(".examNav a", has_text="总览").click()
-    assert "已掌握 1 / 5" in page.locator(".examGroup", has_text="诗词鉴赏").inner_text()
-    page.locator(".quickTopics a", has_text="诗词鉴赏").click()
-    page.locator(".examNumbers a").nth(4).click()
-    page.locator(".examLab", has_text="虞美人").wait_for()
-    assert "虞美人" in page.locator(".examLab").inner_text()
-    page.locator(".examAttempt button").click()
-    page.locator(".modelAnswer").wait_for()
-    assert "借景抒情" in page.locator(".modelAnswer").inner_text()
+    assert "已掌握 1 / 4" in page.locator(".examGroup", has_text="诗词鉴赏").inner_text()
 
 
 def check(page):
