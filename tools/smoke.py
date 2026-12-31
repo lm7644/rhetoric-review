@@ -54,10 +54,16 @@ def check(page):
     page.goto(URL + "#/guess")
     page.locator(".guesspg .solid").click()
     for _ in range(20):
-        assert not page.locator(".guess-src").is_visible()
+        assert not page.locator(".guess-why").is_visible()
         options = page.locator(".gopt").all_text_contents()
         page.locator(".gopt").first.click()
-        assert page.locator(".guess-src").is_visible()
+        assert page.locator(".guess-why a").is_visible()
+        assert page.evaluate("""() => {
+          const item=GUESS[GG.order[GG.pos]];
+          return $(".gopt.ok").textContent===item.a &&
+            $(".guess-why").textContent.includes(item.why) &&
+            $(".guess-why a").hash===kpRoute(item.ref);
+        }""")
         assert options == page.locator(".gopt").all_text_contents()
         page.locator(".guesspg .solid").click()
     assert "5 / 20" in page.inner_text(".guesspg .big")
@@ -75,12 +81,13 @@ def check(page):
           return ids.filter((id, i) => {
             FC.pos=i; FC.flipped=true; renderCards();
             const d=document.querySelector(".fc-backdef");
-            const src=d.querySelectorAll(".sourceNote");
+            const easy=d.querySelector(".checkText");
             const defs=d.querySelectorAll(".sdef");
             const card=SLIM[id];
             return !d.clientHeight || d.scrollHeight>d.clientHeight+1 ||
               document.documentElement.scrollWidth>innerWidth ||
-              card.d.some((s,j)=>defs[j]?.innerText!==s || src[j]?.innerText!==card.src[j]);
+              easy?.innerText!==card.easy || defs.length!==card.d.length ||
+              card.d.some((s,j)=>defs[j]?.innerText!==s);
           });
         }""")
         assert not bad, (width, bad)
@@ -97,6 +104,29 @@ def check(page):
     page.keyboard.press("Space")
     page.keyboard.press("1")
     assert page.evaluate("wrong.size === 0")
+
+    page.goto(URL + "#/chapters")
+    assert page.locator(".guideItem").count() == 16
+    page.goto(URL + "#/sprint")
+    page.locator("select").select_option(label=f"全部 {page.evaluate('cardIds().length')} 条")
+    assert page.locator(".sprint-item").count() == page.evaluate("cardIds().length")
+
+    # Old offsets are from the original published page. Both concepts shared a star.
+    page.evaluate("""() => {
+      localStorage.setItem("hx_stars_v1", '["m5b-13"]');
+      localStorage.removeItem("hx_split_stars_v1");
+      localStorage.setItem("hx_hl_v1", '{"m5b-13":[[176,182]]}');
+    }""")
+    page.goto(URL + "#/marks")
+    page.reload()
+    assert page.evaluate("stars.has('m5b-13') && stars.has('m5b-20')")
+    page.locator('.markLink[href$="m5b-20"]').click()
+    assert "白发三千丈" in page.inner_text("mark.hl")
+    page.locator("mark.hl").click()
+    page.locator("article .star").click()
+    page.reload()
+    assert not page.locator("mark.hl").count()
+    assert page.evaluate("stars.has('m5b-13') && !stars.has('m5b-20') && !!localStorage.getItem('hx_hl_v1')")
 
     page.goto(URL + "#/m8/s1/m8-02")
     page.locator("#slimbtn").click()
@@ -137,5 +167,5 @@ if __name__ == "__main__":
         tab.on("request", lambda req: errors.append(req.url) if req.url.startswith("http") else None)
         check(tab)
         assert not errors, errors
-        print(f"Chromium {browser.version}：题型指南、离线练习、错题、猜辞格、闪卡、精简背诵、存储容错、连续版检索通过。")
+        print(f"Chromium {browser.version}：题型指南、离线练习、错题、猜辞格、闪卡、精简背诵、旧重点迁移、存储容错、连续版检索通过。")
         browser.close()
